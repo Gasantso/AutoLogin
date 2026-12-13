@@ -28,9 +28,9 @@ O instalador compila o componente local sem assinatura digital. Caso o Windows o
 
 A consulta de status no menu recebe apenas o estado do cadastro. Para efetuar o login, o aplicativo local envia o usuário e a senha à extensão, que preenche os campos. Scripts da página e as ferramentas de desenvolvedor podem inspecionar esses valores. Ative a extensão apenas em domínios confiáveis e evite computadores compartilhados.
 
-A detecção de formulários e resultados é heurística. A extensão não automatiza CAPTCHA, segundo fator ou fluxos de login em várias etapas. A versão 1.3.2 mantém uma regra de compatibilidade para a Central do Aluno da Uninove, descrita no manual.
+A detecção de formulários e resultados é heurística. A extensão não automatiza CAPTCHA, segundo fator ou fluxos de login em várias etapas.
 
-Não envie senhas, identificadores de matrícula, cookies, arquivos de configuração local ou capturas de tela com dados pessoais ao relatar problemas.
+Não envie senhas, identificadores, cookies, arquivos de configuração local ou capturas de tela com dados pessoais ao relatar problemas.
 
 ## P.S. 🐻
 
