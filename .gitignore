@@ -1,0 +1,21 @@
+# Saídas locais do Windows e do instalador
+*.exe
+*.dll
+*.pdb
+*.log
+host.json
+bin/
+obj/
+# Dados locais e material de assinatura
+.env*
+*.pem
+*.pfx
+*.key
+*.p12
+*.crx
+*.zip
+*.bak
+*.user
+.vs/
+.vscode/
+Thumbs.db

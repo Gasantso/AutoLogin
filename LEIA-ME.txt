@@ -1,0 +1,44 @@
+AutoLogin Windows | Chrome e Windows 64 bits com .NET Framework 4.8
+=================================================================
+
+Privacidade
+Use somente em sites confiáveis. Quem controla o navegador pode inspecionar a senha na página, no depurador ou na requisição. Scripts do site também podem ler os campos. HTTPS protege o transporte. A extensão não grava senhas nem as imprime no console. Se o segredo precisar ficar fora do navegador, use autenticação integrada ou passkeys em sites compatíveis.
+
+Instalação por usuário
+1. Extraia o ZIP em uma pasta permanente. Em chrome://extensions ative o Modo do desenvolvedor, clique em Carregar sem compactação e selecione a pasta chrome. Copie o ID da extensão.
+2. Abra o Windows PowerShell na pasta que contém instalar.ps1 e execute .\instalar.ps1
+Cole o ID solicitado. O script compila Host.cs em %LOCALAPPDATA%\AutoLoginWindows e registra o aplicativo em HKCU\Software\Google\Chrome\NativeMessagingHosts\br.local.autologin. Se scripts forem bloqueados pela organização, consulte o administrador.
+3. No Painel de Controle, abra Gerenciador de Credenciais > Credenciais do Windows > Adicionar uma credencial genérica. Para https://conta.example.org/login, use como endereço exatamente
+AutoLogin:https://conta.example.org
+Informe usuário e senha. Use o domínio da página de login em minúsculas, sem caminho, porta ou barra final. Cada subdomínio precisa de cadastro próprio.
+4. Nesse site, abra o menu da extensão, escolha “Ativar neste site” e permita o acesso. ON indica ativação. A aba atual recarrega automaticamente depois da autorização. Salve edições antes de ativar. Se a página mudar ou a recarga falhar, confira a aba e recarregue manualmente. Para desativar, escolha “Desativar neste site” e recarregue as abas do site.
+5. Teste com conta de teste. Sem credencial correspondente, os campos permanecem intactos. Se não funcionar confira o ID e o endereço. Aguarde um minuto entre tentativas normais na mesma aba. A saída manual tem a exceção descrita abaixo.
+
+Cadastrar no Windows
+Para atualizar uma versão anterior, recompile o componente com instalar.ps1 e recarregue a extensão no Chrome. Sem essa atualização local, a consulta pode indicar erro.
+Depois da recarga automática, abra o menu em uma tela de login ou cadastro. O menu verifica apenas os atributos dos campos no documento principal. A consulta devolve somente “existe”, “não existe” ou “erro”. Uma falha nunca equivale a cadastro ausente.
+Quando a ausência for confirmada, selecione o identificador exibido e copie-o antes de clicar em “Cadastrar no Windows”. O ursinho aponta para a ativação ou o cadastro e cobre os olhos ao iniciar o cadastro. A janela do Windows continua com o visual original. O menu pode fechar ao mudar de janela. Escolha Credenciais do Windows > Adicionar uma credencial genérica, cole o endereço e digite os dados diretamente no Windows. O atalho não cria a credencial. Os formulários que não forem reconhecidos podem ser cadastrados manualmente conforme o passo 3.
+
+Retorno após clicar em Sair
+Enquanto o AutoLogin estiver ativo, clicar em Sair pode iniciar outra sessão automaticamente. Para permanecer desconectado, desative o AutoLogin no menu do site e recarregue a aba antes de sair.
+Ao reconhecer o clique, a extensão permite uma nova tentativa na mesma aba e origem HTTPS por até 45 segundos. Quando encontra o formulário vazio, espera 800 ms e verifica se a página e os campos continuam iguais. Se detectar preenchimento manual ou erro de autenticação nesse intervalo, não envia os dados. A exceção só permite uma tentativa e não vale para outras abas ou domínios. Botões de saída personalizados podem não ser reconhecidos.
+
+Animações do AutoLogin
+Depois de uma tentativa automática, o ursinho procura sinais de sucesso ou falha na mesma aba e origem por até 30 segundos. A opção de sair sem campo de senha visível indica sucesso. Um novo aviso de erro de autenticação indica falha. São indícios visuais que variam entre sites. Se o resultado for inconclusivo, nenhuma animação aparece. Ao reabrir o menu pelo ícone, o ursinho repete a comemoração se o site ainda mostrar a opção de sair e houver confirmação de sucesso nos últimos 30 minutos na mesma aba e origem. Isso não reenvia o formulário. Em páginas de login, novos alertas de autenticação recusada também podem acionar o ursinho triste após tentativas manuais. A extensão mantém apenas o horário da confirmação na sessão, sem salvar mensagens ou dados preenchidos. O menu de sites inativos aponta para “Ativar neste site” sem consultar o Windows. Em sites ativos sem credencial confirmada, o atalho de cadastro aparece ao abrir o menu em uma tela compatível.
+Após atualizar a extensão, recarregue as abas existentes. Se o menu mostrar Inativo, ative o site de novo.
+
+Compatibilidade
+Em sites autorizados, a chave AutoLogin:https://dominio vale para caminhos diferentes na mesma origem HTTPS, sem compartilhar com subdomínios. A Central aceita também a credencial genérica https://aluno.uninove.br/seu/CENTRAL/aluno/ quando essa chave principal não está disponível. O caminho da página da Central aceita mudanças de maiúsculas, barras, index.php, index.htm, index.html, parâmetros e fragmentos. O nome salvo no Windows para essa alternativa continua sendo o endereço completo acima. Use RA numérico.
+
+A extensão procura por 20 segundos um formulário POST na página principal, com envio à mesma origem, um campo de identificação visível e uma senha. Considera rótulo, nome, tipo, autocomplete e botão. Reconhece texto, e-mail, telefone, número e botões de envio ou JavaScript. Pula campos preenchidos, destinos alternativos e casos ambíguos. A identificação é heurística. Ative apenas em sites confiáveis. Não automatiza CPF na Central, MFA, CAPTCHA, iframes ou login em várias telas.
+O ícone mostra ready quando o script inicia, form quando encontra o formulário, “sem dados para login” para resposta vazia, host para erro de comunicação, format para RA incompatível e sent para tentativa de envio. A página confirma o resultado. Após recarregar a extensão no modo desenvolvedor, pode ser preciso clicar no ícone novamente e atualizar a página.
+A versão atual não imprime mensagens no console.
+
+Remoção
+Remova a extensão em chrome://extensions e execute .\instalar.ps1 -Remover na pasta original. As credenciais permanecem no Windows.
+
+
+
+
+
+
