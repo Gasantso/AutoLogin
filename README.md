@@ -31,3 +31,9 @@ A consulta de status no menu recebe apenas o estado do cadastro. Para efetuar o 
 A detecção de formulários e resultados é heurística. A extensão não automatiza CAPTCHA, segundo fator ou fluxos de login em várias etapas. A versão 1.3.2 mantém uma regra de compatibilidade para a Central do Aluno da Uninove, descrita no manual.
 
 Não envie senhas, identificadores de matrícula, cookies, arquivos de configuração local ou capturas de tela com dados pessoais ao relatar problemas.
+
+## P.S. 🐻
+
+Eu só queria entrar mais rápido na Central do Aluno da Uninove. Aí resolvi aproveitar a ideia pra aprender na prática e, quando vi, já tinha até um ursinho comemorando o login comigo. 😄
+
+Cada site tem seu jeitinho de fazer login, então o AutoLogin pode não funcionar em todos. Se o ursinho se enrolar por aí, me conta o que aconteceu!
