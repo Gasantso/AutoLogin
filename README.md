@@ -34,6 +34,6 @@ Não envie senhas, identificadores, cookies, arquivos de configuração local ou
 
 ## P.S. 🐻
 
-Eu só queria entrar mais rápido na Central do Aluno da Uninove. Aí resolvi aproveitar a ideia pra aprender na prática e, quando vi, já tinha até um ursinho comemorando o login comigo. 😄
+Eu só queria entrar mais rápido na Pagina do Aluno da Faculdade. Aí resolvi aproveitar a ideia pra aprender na prática e, quando vi, já tinha até um ursinho comemorando o login comigo. 😄
 
 Cada site tem seu jeitinho de fazer login, então o AutoLogin pode não funcionar em todos. Se o ursinho se enrolar por aí, me conta o que aconteceu!
